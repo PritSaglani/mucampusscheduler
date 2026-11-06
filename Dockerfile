@@ -11,6 +11,9 @@ RUN mvn clean package -DskipTests
 # Stage 2: Run application using Tomcat 9
 FROM tomcat:9.0-jdk17-temurin
 
+ENV TZ=Asia/Kolkata
+ENV CATALINA_OPTS="-Duser.timezone=Asia/Kolkata"
+
 RUN rm -rf /usr/local/tomcat/webapps/*
 
 COPY --from=build /app/target/mucampusscheduler.war /usr/local/tomcat/webapps/ROOT.war
