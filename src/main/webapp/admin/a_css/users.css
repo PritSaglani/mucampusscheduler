@@ -1,0 +1,82 @@
+/* ===================================================
+   users.css
+   Users overview page. Load after base.css.
+   Matches the dashboard card theme (white cards,
+   coloured top border, round tinted icon).
+=================================================== */
+
+.user-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.stat-card {
+  --accent: #1d4ed8;
+  --accent-soft: #e8efff;
+
+  background: #ffffff;
+  border-radius: 14px;
+  border-top: 5px solid var(--accent);
+  padding: 34px 26px 30px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.stat-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+.stat-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1b2559;
+  margin-bottom: 10px;
+}
+
+.stat-count {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.stat-desc {
+  font-size: 0.9rem;
+  color: #7a84a8;
+}
+
+/* Colour variants */
+.stat-admin {
+  --accent: #1d4ed8;
+  --accent-soft: #e8efff;
+}
+
+.stat-student {
+  --accent: #16a34a;
+  --accent-soft: #e3f6ea;
+}
+
+.stat-professor {
+  --accent: #7c3aed;
+  --accent-soft: #efe7fd;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .user-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .user-stats { grid-template-columns: 1fr; gap: 20px; }
+}

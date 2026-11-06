@@ -1,0 +1,90 @@
+/* ============================================================
+   MU Campus Scheduler - Student Dashboard styles
+   Place at: WebContent/css/student_dashboard.css
+
+   Load AFTER base.css. base.css already handles: reset, body
+   background, .layout / .main / .page-content, .welcome-title,
+   .welcome-subtitle and .divider - none of that is repeated here.
+   This file only adds the top bar and the two option cards.
+   ============================================================ */
+
+:root{
+    --brand-start:#2151E5;
+    --brand-end:#1636C4;
+    --muted:#AAB4D6;
+
+    --blue:#2E63F0;   --blue-tint:#E4ECFF;
+    --gold:#E7DFC6;   --gold-dark:#3A3320;
+}
+
+/* ---------------- Top bar ---------------- */
+.topbar{
+    background:linear-gradient(90deg,var(--brand-start),var(--brand-end));
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+    position:sticky;top:0;z-index:50;
+}
+.menu-btn{
+    width:44px;height:44px;border:none;border-radius:10px;
+    background:rgba(255,255,255,.15);color:#fff;font-size:20px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.menu-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.brand-title{
+    flex:1;text-align:center;
+    font-size:24px;font-weight:700;letter-spacing:.5px;
+    color:#fff;
+}
+
+.topbar-right{display:flex;align-items:center;gap:16px}
+
+.bell{
+    position:relative;background:none;border:none;color:#fff;
+    font-size:20px;line-height:1;cursor:pointer;
+}
+.bell .dot{
+    position:absolute;top:0;right:0;width:8px;height:8px;
+    background:var(--gold);border-radius:50%;
+}
+
+/* ---------------- Cards ---------------- */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:26px;
+    max-width:900px;
+    margin:0 auto;
+}
+.card{
+    background:#fff;color:#1F2937;
+    border-radius:12px;border-top:5px solid var(--accent);
+    padding:32px 24px 28px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+.card .icon{
+    width:86px;height:86px;border-radius:50%;
+    background:var(--tint);color:var(--accent-text,var(--accent));
+    display:flex;align-items:center;justify-content:center;
+    font-size:36px;margin-bottom:20px;
+}
+.card h3{font-size:21px;font-weight:700;margin-bottom:10px}
+.card p{flex:1;font-size:15px;line-height:1.5;color:#6B7280}
+.card a{
+    margin-top:22px;width:100%;
+    background:var(--accent);border:none;border-radius:8px;
+    color:#fff;text-decoration:none;
+    padding:13px 10px;font-size:15px;font-weight:700;
+}
+.card a:hover{filter:brightness(1.08)}
+.card a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.card-blue{--accent:var(--blue);--tint:var(--blue-tint)}
+.card-gold{--accent:#B99B3D;--accent-text:#B99B3D;--tint:var(--gold)}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:640px){
+    .brand-title{font-size:17px}
+    .grid{gap:18px}
+}

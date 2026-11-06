@@ -1,0 +1,138 @@
+/* Reserve Class page. Everything is prefixed rc- so it can't clash with base.css */
+:root {
+    --rc-navy: #0d3b66;
+    --rc-blue: #1f6fd6;
+    --rc-free: #93e6b4;
+    --rc-free-dot: #34a853;
+    --rc-admin: #cfd8e3;
+    --rc-admin-dot: #a9b6c6;
+    --rc-prof: #ff7a7a;
+    --rc-prof-dot: #f44336;
+    --rc-ink: #12263f;
+    --rc-muted: #5b6b80;
+    --rc-line: #dde5ef;
+    --rc-panel: #ffffff;
+    --rc-info-bg: #e8f1fb;
+}
+
+.rc-wrap { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; }
+
+/* ---------- floors ---------- */
+.rc-floors {
+    position: sticky; top: 16px;
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--rc-navy); border-radius: 10px; padding: 10px;
+}
+.rc-floor-btn {
+    display: flex; align-items: center; gap: 10px;
+    border: 0; background: transparent; color: #dce8f7;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer;
+    font: inherit; font-weight: 600; text-align: left;
+}
+.rc-floor-btn:hover { background: rgba(255, 255, 255, .1); }
+.rc-floor-btn.active { background: var(--rc-blue); color: #fff; }
+
+/* ---------- header / toolbar ---------- */
+.rc-main { min-width: 0; background: var(--rc-panel); border-radius: 12px; padding: 20px; box-shadow: 0 1px 6px rgba(13, 59, 102, .08); }
+.rc-title { margin: 0 0 14px; font-size: 1.5rem; color: var(--rc-ink); display: flex; align-items: center; gap: 10px; }
+.rc-title i { color: var(--rc-navy); }
+
+.rc-toolbar {
+    display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end;
+    background: #f7f9fc; border-radius: 10px; padding: 14px;
+}
+.rc-toggle { display: flex; background: #e9eef5; border-radius: 8px; padding: 4px; }
+.rc-toggle-btn {
+    border: 0; background: transparent; color: var(--rc-muted);
+    padding: 10px 22px; border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600;
+}
+.rc-toggle-btn.active { background: var(--rc-navy); color: #fff; }
+
+.rc-filters { display: flex; flex-wrap: wrap; gap: 14px; }
+.rc-field { display: flex; flex-direction: column; gap: 4px; }
+.rc-field label { font-size: .8rem; color: var(--rc-muted); font-weight: 600; }
+.rc-field select {
+    min-width: 200px; padding: 10px 12px; border: 1px solid var(--rc-line);
+    border-radius: 8px; background: #fff; color: var(--rc-ink); font: inherit;
+}
+.rc-field select:focus-visible, .rc-toggle-btn:focus-visible, .rc-floor-btn:focus-visible,
+.rc-room:focus-visible, .rc-btn:focus-visible { outline: 3px solid #7fb2f0; outline-offset: 2px; }
+
+.rc-legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--rc-ink); }
+.rc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rc-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.rc-dot-free { background: var(--rc-free-dot); }
+.rc-dot-admin { background: var(--rc-admin-dot); }
+.rc-dot-prof { background: var(--rc-prof-dot); }
+
+.rc-info {
+    margin: 14px 0 6px; padding: 12px 14px; border-radius: 8px;
+    background: var(--rc-info-bg); color: #0d3b66; font-size: .92rem;
+}
+.rc-info.error { background: #fdeaea; color: #8a1c1c; }
+
+/* ---------- rooms ---------- */
+.rc-section-title { display: flex; align-items: center; gap: 10px; margin: 24px 0 12px; font-size: 1.15rem; color: var(--rc-ink); }
+.rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+
+.rc-room {
+    border: 0; text-align: left; font: inherit; color: var(--rc-ink);
+    padding: 12px 14px; border-radius: 8px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.rc-room:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(13, 59, 102, .18); }
+.rc-room:disabled { cursor: not-allowed; opacity: .6; }
+.rc-room-id { font-weight: 700; font-size: 1rem; }
+.rc-room-type { font-size: .82rem; }
+.rc-room-cap { font-size: .85rem; display: flex; align-items: center; gap: 6px; }
+.rc-room.free { background: var(--rc-free); }
+.rc-room.admin { background: var(--rc-admin); }
+.rc-room.professor { background: var(--rc-prof); }
+.rc-room.loading { background: #eef2f7; }
+
+.rc-empty { padding: 30px; text-align: center; color: var(--rc-muted); border: 1px dashed var(--rc-line); border-radius: 10px; }
+
+/* ---------- modal ---------- */
+.rc-modal-overlay {
+    position: fixed; inset: 0; z-index: 1000; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 25, 45, .55);
+}
+.rc-modal-overlay.open { display: flex; }
+.rc-modal { width: 100%; max-width: 440px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.rc-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--rc-navy); color: #fff; }
+.rc-modal-header h2 { margin: 0; font-size: 1.1rem; }
+.rc-modal-close { border: 0; background: transparent; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.rc-modal-body { padding: 18px 20px 6px; color: var(--rc-ink); }
+.rc-modal-body p { margin: 0 0 12px; }
+.rc-modal-details { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; padding: 12px; background: #f7f9fc; border-radius: 8px; font-size: .92rem; }
+.rc-modal-details dt { color: var(--rc-muted); }
+.rc-modal-details dd { margin: 0; font-weight: 600; }
+.rc-modal-error { color: #b3261e; font-size: .9rem; }
+.rc-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 18px; }
+
+.rc-btn { border: 0; border-radius: 8px; padding: 10px 20px; font: inherit; font-weight: 600; cursor: pointer; background: var(--rc-blue); color: #fff; }
+.rc-btn:disabled { opacity: .6; cursor: wait; }
+.rc-btn-cancel { background: #e9eef5; color: var(--rc-ink); }
+.rc-btn-danger { background: var(--rc-prof-dot); }
+
+.rc-toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 1100;
+    background: var(--rc-navy); color: #fff; padding: 12px 18px; border-radius: 8px;
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.rc-toast.show { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+    .rc-wrap { grid-template-columns: 1fr; }
+    .rc-floors { position: static; flex-direction: row; overflow-x: auto; }
+    .rc-legend { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rc-room, .rc-toast { transition: none; }
+}
+
+/* Floor and Permanent/Temporary controls are links now */
+.rc-floor-btn, .rc-toggle-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.rc-toggle-btn { justify-content: center; }

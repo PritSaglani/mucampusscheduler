@@ -1,0 +1,19 @@
+# Maven generated files
+target/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Log files
+*.log
+
+# IDE files
+.vscode/
+.settings/
+.classpath
+.project
+
+# Operating system files
+.DS_Store
+Thumbs.db

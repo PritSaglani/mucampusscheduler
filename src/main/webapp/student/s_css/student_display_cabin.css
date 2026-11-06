@@ -1,0 +1,210 @@
+/* Cabin location page (student, view-only): designed for the dark navy theme from base.css */
+
+.page-content {
+    --cabin-card:      #0E2260;
+    --cabin-card-hover:#14307F;
+    --cabin-border:    rgba(255, 255, 255, .14);
+    --cabin-text:      #FFFFFF;
+    --cabin-muted:     #B4C2EE;
+    --cabin-blue:      #3B82F6;
+    --cabin-blue-d:    #2563EB;
+    --cabin-plate-bg:  #F2E8CF;
+    --cabin-plate-tx:  #0B1B4A;
+}
+
+/* ---------- Header ---------- */
+.page-content .cabin-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Buttons (search only - no add/edit/delete here) ---------- */
+.page-content .cabin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, transform .15s;
+}
+.page-content .cabin-btn:hover { transform: translateY(-1px); }
+.page-content .cabin-btn-dark { background: var(--cabin-blue); }
+.page-content .cabin-btn-dark:hover { background: var(--cabin-blue-d); }
+
+/* ---------- Search ---------- */
+.page-content .cabin-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+.page-content .cabin-search input[type="search"] {
+    flex: 1 1 280px;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px 0 48px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    color: #0B1B4A;
+    font-family: inherit;
+    font-size: 1.05rem;
+}
+.page-content .cabin-search input[type="search"]::placeholder { color: #6B7BA8; }
+.page-content .cabin-search input[type="search"]:focus {
+    outline: none;
+    border-color: var(--cabin-blue);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .35);
+}
+.page-content .cabin-search .cabin-btn { height: 52px; }
+.page-content .cabin-search > i.fa-magnifying-glass {
+    position: absolute;
+    left: 18px;
+    top: 26px;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+    color: #6B7BA8;
+    pointer-events: none;
+}
+
+.page-content .cabin-clear {
+    color: #9DC1FF;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.page-content .cabin-clear:hover { text-decoration: underline; }
+
+.page-content .cabin-count {
+    margin: 22px 0 14px;
+    color: var(--cabin-muted);
+    font-size: 1rem;
+}
+
+/* ---------- Card rows (view-only: name + location, no actions column) ---------- */
+.page-content .cabin-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.page-content .cabin-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 22px;
+    background: var(--cabin-card);
+    border: 1px solid var(--cabin-border);
+    border-left: 5px solid var(--cabin-blue);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+    transition: background-color .15s, transform .15s, box-shadow .15s;
+}
+.page-content .cabin-row:hover {
+    background: var(--cabin-card-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+}
+
+.page-content .cabin-name {
+    color: var(--cabin-text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Cabin location shown like a door plate */
+.page-content .cabin-plate {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--cabin-plate-bg);
+    color: var(--cabin-plate-tx);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    justify-self: end;
+}
+.page-content .cabin-plate-empty {
+    background: transparent;
+    color: var(--cabin-muted);
+    border: 2px dashed var(--cabin-border);
+    font-weight: 500;
+}
+
+/* ---------- Empty state ---------- */
+.page-content .cabin-empty {
+    padding: 48px 20px;
+    text-align: center;
+    background: var(--cabin-card);
+    border: 2px dashed var(--cabin-border);
+    border-radius: 14px;
+    color: var(--cabin-muted);
+    font-size: 1.05rem;
+}
+.page-content .cabin-empty p { margin: 6px 0; }
+.page-content .cabin-empty-title { color: #fff; font-size: 1.3rem; font-weight: 600; }
+.page-content .cabin-empty a { color: #9DC1FF; font-weight: 600; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    .page-content .cabin-row { grid-template-columns: 1fr; row-gap: 10px; padding: 16px; }
+    .page-content .cabin-plate { justify-self: start; }
+}
+
+
+/* ---------- Header / topbar (matches admin header, without the sidebar button) ---------- */
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;      /* profile dropdown on the far right */
+    min-height: 106px;
+    padding: 0 32px;
+    background: #1535B0;
+    box-sizing: border-box;
+}
+
+/* Title centred in the header, white and bold */
+.topbar .brand-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Profile / dropdown wrapper sits on the right, same horizontal line */
+.topbar .topbar-right {
+    position: relative;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+    .topbar { padding: 0 16px; min-height: 80px; }
+    .topbar .brand-title { font-size: 1.1rem; }
+}

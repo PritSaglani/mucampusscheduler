@@ -1,0 +1,212 @@
+/* ===================================================
+   register_student.css
+   Page-specific styles for the Register Student form.
+   (General layout/body/topbar/sidebar styles live in
+   base.css, sidebar.css and dropdown.css instead.)
+=================================================== */
+
+/* =========================
+   FORM CARD (section)
+========================= */
+.form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 4px 14px rgba(20, 30, 70, 0.06);
+  padding: 22px 26px 24px;
+  margin-bottom: 18px;
+}
+
+.form-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.form-card-head .card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.form-card-head h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0b1f4d;
+  margin-bottom: 2px;
+}
+
+.form-card-head p {
+  font-size: 0.86rem;
+  color: #8a92ab;
+}
+
+/* Accent themes */
+.form-card.blue    { --accent: #2f6bf2; --accent-bg: #e8effe; }
+.form-card.purple  { --accent: #7b3fe4; --accent-bg: #f0e9fd; }
+.form-card.green   { --accent: #1f9d55; --accent-bg: #e6f7ec; }
+.form-card.orange  { --accent: #f2932f; --accent-bg: #fdf1e3; }
+.form-card.teal    { --accent: #14b8b3; --accent-bg: #e2f8f7; }
+.form-card.red     { --accent: #e34848; --accent-bg: #fbe8e8; }
+.form-card.skyblue { --accent: #3b82f6; --accent-bg: #e9f0fe; }
+.form-card.yellow  { --accent: #eab308; --accent-bg: #fdf6dd; }
+
+/* =========================
+   FIELD GRID
+========================= */
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1b2559;
+  margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="date"],
+.field select {
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #d9deee;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1b2559;
+  background: #fbfcff;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #2f6bf2;
+  box-shadow: 0 0 0 3px rgba(47, 107, 242, 0.15);
+  background: #fff;
+}
+
+.field input.invalid,
+.field select.invalid {
+  border-color: #e34848;
+  box-shadow: 0 0 0 3px rgba(227, 72, 72, 0.12);
+}
+
+.field input.valid,
+.field select.valid {
+  border-color: #1f9d55;
+}
+
+.hint {
+  font-size: 0.76rem;
+  color: #8a92ab;
+  margin-top: 4px;
+}
+
+.error {
+  font-size: 0.78rem;
+  color: #e34848;
+  min-height: 15px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Radio buttons */
+.radio-row {
+  display: flex;
+  gap: 18px;
+  padding-top: 6px;
+}
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: #1b2559;
+  font-weight: 500;
+  cursor: pointer;
+}
+.radio input {
+  accent-color: #2f6bf2;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* =========================
+   FORM ACTIONS
+========================= */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.1s, opacity 0.15s, background 0.2s, color 0.2s;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: #2f6bf2;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(47, 107, 242, 0.3);
+}
+.btn-primary:hover { background: #1e57d6; }
+
+.btn-ghost {
+  background: transparent;
+  color: #b9c3e6;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.form-success {
+  display: none;
+  margin-top: 16px;
+  background: #e6f7ec;
+  border: 1.5px solid #1f9d55;
+  color: #146c3a;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.form-success.show { display: block; }
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 640px) {
+  html { font-size: 15.5px; }
+  .field-grid { grid-template-columns: 1fr; }
+  .form-actions { flex-direction: column-reverse; }
+  .btn { width: 100%; }
+}

@@ -1,0 +1,284 @@
+/* Professor Reserve Class page (view-only): designed for the dark navy theme from base.css */
+
+.page-content {
+    --vc-card:       #0E2260;
+    --vc-card-hover: #14307F;
+    --vc-border:     rgba(255, 255, 255, .14);
+    --vc-text:       #FFFFFF;
+    --vc-muted:      #B4C2EE;
+    --vc-blue:       #3B82F6;
+    --vc-blue-d:     #2563EB;
+    --vc-free:       #93E6B4;
+    --vc-free-dot:   #34A853;
+    --vc-booked:     #FF7A7A;
+    --vc-booked-dot: #F44336;
+    --vc-ink:        #0B1B4A;
+}
+
+/* ---------- Header ---------- */
+.page-content .vc-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-content .vc-wrap {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 22px;
+    align-items: start;
+    margin-top: 8px;
+}
+
+/* ---------- Floors (fixed on the left while scrolling) ---------- */
+.page-content .vc-floors {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: var(--vc-card);
+    border: 1px solid var(--vc-border);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+.page-content .vc-floor-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: var(--vc-muted);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+}
+.page-content .vc-floor-btn:hover { background: var(--vc-card-hover); color: #fff; }
+.page-content .vc-floor-btn.active { background: var(--vc-blue); color: #fff; }
+.page-content .vc-floor-btn:focus-visible,
+.page-content .vc-field select:focus-visible { outline: 3px solid rgba(59, 130, 246, .6); outline-offset: 2px; }
+
+/* ---------- Filters ---------- */
+.page-content .vc-main { min-width: 0; }
+
+.page-content .vc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 26px;
+    padding: 16px 18px;
+    background: var(--vc-card);
+    border: 1px solid var(--vc-border);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+.page-content .vc-filters { display: flex; flex-wrap: wrap; gap: 16px; }
+.page-content .vc-field { display: flex; flex-direction: column; gap: 6px; }
+.page-content .vc-field label { color: var(--vc-muted); font-size: .85rem; font-weight: 600; }
+.page-content .vc-field select {
+    min-width: 220px;
+    height: 48px;
+    padding: 0 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--vc-ink);
+    font-family: inherit;
+    font-size: 1rem;
+}
+.page-content .vc-field select:focus {
+    outline: none;
+    border-color: var(--vc-blue);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .35);
+}
+
+.page-content .vc-legend {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: var(--vc-text);
+    font-size: .92rem;
+}
+.page-content .vc-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.page-content .vc-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+.page-content .vc-dot-free { background: var(--vc-free-dot); }
+.page-content .vc-dot-booked { background: var(--vc-booked-dot); }
+
+.page-content .vc-info {
+    margin: 16px 0 4px;
+    padding: 13px 16px;
+    background: rgba(59, 130, 246, .16);
+    border-left: 5px solid var(--vc-blue);
+    border-radius: 10px;
+    color: #DCE8FF;
+    font-size: .98rem;
+}
+
+/* ---------- Rooms (view only) ---------- */
+.page-content .vc-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 26px 0 14px;
+    color: var(--vc-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.page-content .vc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 14px;
+}
+.page-content .vc-room {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    color: var(--vc-ink);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+.page-content .vc-room-id { font-size: 1.05rem; font-weight: 700; }
+.page-content .vc-room-type { font-size: .85rem; }
+.page-content .vc-room-cap { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
+.page-content .vc-room.free { background: var(--vc-free); }
+.page-content .vc-room.booked { background: var(--vc-booked); }
+
+/* ---------- Empty state ---------- */
+.page-content .vc-empty {
+    margin-top: 22px;
+    padding: 44px 20px;
+    text-align: center;
+    background: var(--vc-card);
+    border: 2px dashed var(--vc-border);
+    border-radius: 14px;
+    color: var(--vc-muted);
+    font-size: 1.05rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+    .page-content .vc-wrap { grid-template-columns: 1fr; }
+    .page-content .vc-floors { position: static; flex-direction: row; overflow-x: auto; }
+    .page-content .vc-legend { margin-left: 0; }
+}
+
+
+/* ---------- Header / topbar (profile dropdown on the right) ---------- */
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;      /* profile dropdown on the far right */
+    min-height: 106px;
+    padding: 0 32px;
+    background: #1535B0;
+    box-sizing: border-box;
+}
+
+/* Title centred in the header, white and bold */
+.topbar .brand-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Profile / dropdown wrapper sits on the right, same horizontal line */
+.topbar .topbar-right {
+    position: relative;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+    .topbar { padding: 0 16px; min-height: 80px; }
+    .topbar .brand-title { font-size: 1.1rem; }
+}
+
+
+/* ---------- Green tiles are clickable (book) ---------- */
+.page-content button.vc-room {
+    border: 0;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+.page-content button.vc-room:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .38); }
+.page-content button.vc-room:focus-visible { outline: 3px solid rgba(59, 130, 246, .8); outline-offset: 2px; }
+
+/* ---------- Confirm popup ---------- */
+.vc-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(5, 12, 40, .7);
+}
+.vc-modal-overlay.open { display: flex; }
+.vc-modal {
+    width: 100%;
+    max-width: 440px;
+    background: #0E2260;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+}
+.vc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #1535B0;
+}
+.vc-modal-header h2 { margin: 0; font-size: 1.15rem; }
+.vc-modal-close { border: 0; background: transparent; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.vc-modal-body { padding: 18px 20px 6px; }
+.vc-modal-body p { margin: 0 0 12px; color: #DCE8FF; }
+.vc-modal-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, .07);
+    border-radius: 10px;
+    font-size: .95rem;
+}
+.vc-modal-details dt { color: #B4C2EE; }
+.vc-modal-details dd { margin: 0; font-weight: 600; }
+.vc-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 18px; }
+.vc-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 22px;
+    background: #3B82F6;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.vc-btn:hover { background: #2563EB; }
+.vc-btn:disabled { opacity: .6; cursor: wait; }
+.vc-btn-cancel { background: rgba(255, 255, 255, .14); }
+.vc-btn-cancel:hover { background: rgba(255, 255, 255, .22); }
+.vc-btn:focus-visible, .vc-modal-close:focus-visible { outline: 3px solid rgba(59, 130, 246, .8); outline-offset: 2px; }

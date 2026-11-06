@@ -1,0 +1,103 @@
+/* Admin Reserve Auditorium page. Everything is prefixed aa- so it can't clash with base.css */
+:root {
+    --aa-navy: #0d3b66;
+    --aa-blue: #1f6fd6;
+    --aa-free: #93e6b4;
+    --aa-free-dot: #34a853;
+    --aa-admin: #cfd8e3;
+    --aa-admin-dot: #a9b6c6;
+    --aa-prof: #ff7a7a;
+    --aa-prof-dot: #f44336;
+    --aa-ink: #12263f;
+    --aa-muted: #5b6b80;
+    --aa-line: #dde5ef;
+    --aa-info-bg: #e8f1fb;
+}
+
+.aa-main { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 6px rgba(13, 59, 102, .08); }
+
+/* ---------- heading row: title left, Booking Requests button far right ---------- */
+.aa-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.aa-title { margin: 0; font-size: 1.5rem; color: var(--aa-ink); display: flex; align-items: center; gap: 10px; }
+.aa-title i { color: var(--aa-navy); }
+.aa-requests-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px;
+    background: var(--aa-navy); color: #fff;
+    font-weight: 600; text-decoration: none;
+}
+.aa-requests-btn:hover { background: var(--aa-blue); }
+.aa-requests-btn:focus-visible, .aa-field select:focus-visible, .aa-room:focus-visible, .aa-btn:focus-visible { outline: 3px solid #7fb2f0; outline-offset: 2px; }
+
+/* ---------- filters ---------- */
+.aa-toolbar { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; background: #f7f9fc; border-radius: 10px; padding: 14px; }
+.aa-filters { display: flex; flex-wrap: wrap; gap: 14px; }
+.aa-field { display: flex; flex-direction: column; gap: 4px; }
+.aa-field label { font-size: .8rem; color: var(--aa-muted); font-weight: 600; }
+.aa-field select {
+    min-width: 220px; padding: 10px 12px; border: 1px solid var(--aa-line);
+    border-radius: 8px; background: #fff; color: var(--aa-ink); font: inherit;
+}
+
+.aa-legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--aa-ink); }
+.aa-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.aa-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.aa-dot-free { background: var(--aa-free-dot); }
+.aa-dot-admin { background: var(--aa-admin-dot); }
+.aa-dot-prof { background: var(--aa-prof-dot); }
+
+.aa-info { margin: 14px 0 6px; padding: 12px 14px; border-radius: 8px; background: var(--aa-info-bg); color: var(--aa-navy); font-size: .92rem; }
+
+/* ---------- auditorium tiles (all clickable) ---------- */
+.aa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+.aa-room {
+    border: 0; text-align: left; font: inherit; color: var(--aa-ink);
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 18px 20px; border-radius: 10px; cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.aa-room:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(13, 59, 102, .18); }
+.aa-name { font-size: 1.15rem; font-weight: 700; }
+.aa-id { font-weight: 600; letter-spacing: .03em; }
+.aa-status { font-size: .85rem; }
+.aa-room.free { background: var(--aa-free); }
+.aa-room.admin { background: var(--aa-admin); }
+.aa-room.professor { background: var(--aa-prof); }
+
+/* ---------- popup ---------- */
+.aa-modal-overlay {
+    position: fixed; inset: 0; z-index: 1000; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 25, 45, .55);
+}
+.aa-modal-overlay.open { display: flex; }
+.aa-modal { width: 100%; max-width: 460px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.aa-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--aa-navy); color: #fff; }
+.aa-modal-header h2 { margin: 0; font-size: 1.05rem; }
+.aa-modal-close { border: 0; background: transparent; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.aa-modal-body { padding: 18px 20px 6px; color: var(--aa-ink); }
+.aa-modal-body p { margin: 0 0 12px; }
+.aa-modal-details { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 14px; padding: 12px; background: #f7f9fc; border-radius: 8px; font-size: .92rem; }
+.aa-modal-details dt { color: var(--aa-muted); }
+.aa-modal-details dd { margin: 0; font-weight: 600; }
+.aa-modal-body label { display: block; margin-bottom: 6px; color: var(--aa-muted); font-size: .85rem; font-weight: 600; }
+.aa-modal-body textarea {
+    width: 100%; box-sizing: border-box; padding: 10px 12px;
+    border: 1px solid var(--aa-line); border-radius: 8px;
+    color: var(--aa-ink); font: inherit; resize: vertical;
+}
+.aa-modal-body textarea:focus { outline: 3px solid #7fb2f0; outline-offset: 1px; }
+.aa-modal-error { color: #b3261e; font-size: .9rem; margin: 8px 0 0; }
+.aa-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 18px; }
+
+.aa-btn { border: 0; border-radius: 8px; padding: 10px 20px; font: inherit; font-weight: 600; cursor: pointer; background: var(--aa-blue); color: #fff; }
+.aa-btn:disabled { opacity: .6; cursor: wait; }
+.aa-btn-cancel { background: #e9eef5; color: var(--aa-ink); }
+.aa-btn-danger { background: var(--aa-prof-dot); }
+
+@media (max-width: 700px) {
+    .aa-legend { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aa-room { transition: none; }
+}

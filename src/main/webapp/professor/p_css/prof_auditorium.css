@@ -1,0 +1,233 @@
+/* Professor Reserve Auditorium page: dark navy theme from base.css */
+
+.page-content {
+    --au-card:       #0E2260;
+    --au-card-hover: #14307F;
+    --au-border:     rgba(255, 255, 255, .14);
+    --au-text:       #FFFFFF;
+    --au-muted:      #B4C2EE;
+    --au-blue:       #3B82F6;
+    --au-blue-d:     #2563EB;
+    --au-free:       #93E6B4;
+    --au-free-dot:   #34A853;
+    --au-booked:     #FF7A7A;
+    --au-booked-dot: #F44336;
+    --au-ink:        #0B1B4A;
+}
+
+.page-content .au-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Filters ---------- */
+.page-content .au-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 26px;
+    margin-top: 8px;
+    padding: 16px 18px;
+    background: var(--au-card);
+    border: 1px solid var(--au-border);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+.page-content .au-filters { display: flex; flex-wrap: wrap; gap: 16px; }
+.page-content .au-field { display: flex; flex-direction: column; gap: 6px; }
+.page-content .au-field label { color: var(--au-muted); font-size: .85rem; font-weight: 600; }
+.page-content .au-field select {
+    min-width: 220px;
+    height: 48px;
+    padding: 0 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--au-ink);
+    font-family: inherit;
+    font-size: 1rem;
+}
+.page-content .au-field select:focus {
+    outline: none;
+    border-color: var(--au-blue);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .35);
+}
+
+.page-content .au-legend {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: var(--au-text);
+    font-size: .92rem;
+}
+.page-content .au-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.page-content .au-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+.page-content .au-dot-free { background: var(--au-free-dot); }
+.page-content .au-dot-booked { background: var(--au-booked-dot); }
+
+.page-content .au-info {
+    margin: 16px 0 4px;
+    padding: 13px 16px;
+    background: rgba(59, 130, 246, .16);
+    border-left: 5px solid var(--au-blue);
+    border-radius: 10px;
+    color: #DCE8FF;
+    font-size: .98rem;
+}
+
+/* ---------- Auditorium tiles ---------- */
+.page-content .au-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+.page-content .au-room {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--au-ink);
+    font-family: inherit;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+.page-content .au-name { font-size: 1.2rem; font-weight: 700; }
+.page-content .au-id { font-size: 1rem; font-weight: 600; letter-spacing: .03em; }
+.page-content .au-status { font-size: .88rem; }
+.page-content .au-room.free { background: var(--au-free); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.page-content .au-room.free:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .38); }
+.page-content .au-room.free:focus-visible { outline: 3px solid rgba(59, 130, 246, .8); outline-offset: 2px; }
+.page-content .au-room.booked { background: var(--au-booked); }
+
+/* ---------- Request popup ---------- */
+.au-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(5, 12, 40, .7);
+}
+.au-modal-overlay.open { display: flex; }
+.au-modal {
+    width: 100%;
+    max-width: 480px;
+    background: #0E2260;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+}
+.au-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #1535B0;
+}
+.au-modal-header h2 { margin: 0; font-size: 1.1rem; }
+.au-modal-close { border: 0; background: transparent; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.au-modal-body { padding: 18px 20px 6px; }
+.au-modal-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, .07);
+    border-radius: 10px;
+    font-size: .95rem;
+}
+.au-modal-details dt { color: #B4C2EE; }
+.au-modal-details dd { margin: 0; font-weight: 600; }
+.au-modal-body label { display: block; margin-bottom: 6px; color: #B4C2EE; font-size: .9rem; font-weight: 600; }
+.au-modal-body textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    color: #0B1B4A;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+.au-modal-body textarea:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .35);
+}
+.au-modal-error { margin: 8px 0 0; color: #FFB4B4; font-size: .9rem; }
+.au-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px 18px; }
+.au-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 22px;
+    background: #3B82F6;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.au-btn:hover { background: #2563EB; }
+.au-btn:disabled { opacity: .6; cursor: wait; }
+.au-btn-cancel { background: rgba(255, 255, 255, .14); }
+.au-btn-cancel:hover { background: rgba(255, 255, 255, .22); }
+.au-btn:focus-visible, .au-modal-close:focus-visible { outline: 3px solid rgba(59, 130, 246, .8); outline-offset: 2px; }
+
+@media (max-width: 700px) {
+    .page-content .au-legend { margin-left: 0; }
+}
+
+
+/* ---------- Header / topbar (profile dropdown on the right) ---------- */
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;      /* profile dropdown on the far right */
+    min-height: 106px;
+    padding: 0 32px;
+    background: #1535B0;
+    box-sizing: border-box;
+}
+
+/* Title centred in the header, white and bold */
+.topbar .brand-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Profile / dropdown wrapper sits on the right, same horizontal line */
+.topbar .topbar-right {
+    position: relative;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+    .topbar { padding: 0 16px; min-height: 80px; }
+    .topbar .brand-title { font-size: 1.1rem; }
+}

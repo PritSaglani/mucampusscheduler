@@ -1,0 +1,72 @@
+/* ============================================================
+   MU Campus Scheduler - profile dropdown styles
+   Place at: WebContent/css/dropdown.css
+   Load order: base.css, then student_dashboard.css, then this file,
+   so the --brand-start / --gold variable fallbacks below resolve.
+   Renamed its own separator to .menu-divider to avoid clashing with
+   base.css's global .divider (used for the page's <hr>).
+   ============================================================ */
+
+.profile-menu{
+    /* fallbacks so this still looks right without student_dashboard.css */
+    --dd-brand:var(--brand-start,#2151E5);
+    --dd-text:#1F2937;
+    --dd-red:#DC2626;
+    --dd-red-tint:#FBE4E4;
+    --dd-gold:var(--gold,#E7DFC6);
+
+    position:relative;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+}
+
+/* ---------------- Trigger ---------------- */
+.profile-trigger{
+    display:flex;align-items:center;gap:10px;
+    background:none;border:none;color:#fff;
+    font-size:16px;font-weight:600;cursor:pointer;padding:4px;
+}
+.profile-trigger:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+.avatar{
+    width:40px;height:40px;border-radius:50%;border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+
+.caret{font-size:12px;transition:transform .18s ease}
+.profile-menu.open .caret{transform:rotate(180deg)}
+
+/* ---------------- Menu ---------------- */
+.profile-list{
+    position:absolute;top:calc(100% + 12px);right:0;
+    width:230px;padding:8px;
+    background:#fff;border-radius:12px;border-top:5px solid var(--dd-brand);
+    box-shadow:0 14px 30px rgba(0,0,0,.35);
+    display:none;z-index:100;
+}
+.profile-menu.open .profile-list{display:block}
+
+.profile-list a{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 14px;border-radius:8px;
+    color:var(--dd-text);text-decoration:none;
+    font-size:15px;font-weight:600;
+}
+.profile-list a:hover{background:#EEF2FF;color:var(--dd-brand)}
+.profile-list a:focus-visible{outline:2px solid var(--dd-brand);outline-offset:-2px}
+
+.profile-list .menu-divider{height:1px;background:#E5E7EB;margin:6px 10px}
+
+.profile-list .logout{color:var(--dd-red)}
+.profile-list .logout:hover{background:var(--dd-red-tint);color:var(--dd-red)}
+
+.profile-list .ico{width:20px;text-align:center}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:640px){
+    .profile-trigger .pname{display:none}
+    .profile-list{width:210px}
+}
+
+@media (prefers-reduced-motion:reduce){
+    .caret{transition:none}
+}

@@ -1,0 +1,79 @@
+/* Admin Booking Requests page. Everything is prefixed br- so it can't clash with base.css */
+:root {
+    --br-navy: #0d3b66;
+    --br-blue: #1f6fd6;
+    --br-green: #2e9e5b;
+    --br-green-d: #25834a;
+    --br-red: #e04b3f;
+    --br-red-d: #c43d32;
+    --br-ink: #12263f;
+    --br-muted: #5b6b80;
+    --br-line: #dde5ef;
+}
+
+.br-main { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 6px rgba(13, 59, 102, .08); }
+
+.br-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.br-title { margin: 0; font-size: 1.5rem; color: var(--br-ink); display: flex; align-items: center; gap: 10px; }
+.br-title i { color: var(--br-navy); }
+.br-count { padding: 6px 14px; border-radius: 16px; background: #e8f1fb; color: var(--br-navy); font-weight: 600; font-size: .9rem; }
+
+.br-notice { margin-bottom: 14px; padding: 12px 14px; border-radius: 8px; font-size: .95rem; }
+.br-notice-ok { background: #e6f6ec; color: #1d6b3d; }
+.br-notice-error { background: #fdeaea; color: #8a1c1c; }
+
+/* ---------- table ---------- */
+.br-table-wrap { overflow-x: auto; border: 1px solid var(--br-line); border-radius: 10px; }
+.br-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+.br-table th {
+    padding: 12px 14px; background: #f3f7fb; color: var(--br-muted);
+    font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; text-align: left;
+    border-bottom: 1px solid var(--br-line);
+}
+.br-table td { padding: 14px; border-bottom: 1px solid var(--br-line); color: var(--br-ink); font-size: .93rem; vertical-align: middle; }
+.br-table tbody tr:last-child td { border-bottom: 0; }
+.br-table tbody tr:hover { background: #f8fbfe; }
+.br-strong { display: block; font-weight: 700; }
+.br-sub { display: block; color: var(--br-muted); font-size: .82rem; }
+.br-reason { max-width: 260px; overflow-wrap: anywhere; color: var(--br-muted); }
+.br-col-action { width: 1%; white-space: nowrap; }
+
+.br-actions { display: flex; gap: 8px; }
+
+/* ---------- buttons ---------- */
+.br-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 0; border-radius: 8px; padding: 9px 16px;
+    font: inherit; font-weight: 600; font-size: .9rem; color: #fff; cursor: pointer;
+}
+.br-approve { background: var(--br-green); }
+.br-approve:hover { background: var(--br-green-d); }
+.br-cancel { background: var(--br-red); }
+.br-cancel:hover { background: var(--br-red-d); }
+.br-back { background: #e9eef5; color: var(--br-ink); }
+.br-back:hover { background: #dbe3ee; }
+.br-btn:disabled { opacity: .6; cursor: wait; }
+.br-btn:focus-visible, .br-modal-close:focus-visible { outline: 3px solid #7fb2f0; outline-offset: 2px; }
+
+/* ---------- empty state ---------- */
+.br-empty { padding: 50px 20px; text-align: center; color: var(--br-muted); border: 1px dashed var(--br-line); border-radius: 10px; }
+.br-empty i { font-size: 2.2rem; color: var(--br-green); }
+.br-empty p { margin: 10px 0 0; font-size: 1.05rem; }
+
+/* ---------- popup ---------- */
+.br-modal-overlay {
+    position: fixed; inset: 0; z-index: 1000; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 25, 45, .55);
+}
+.br-modal-overlay.open { display: flex; }
+.br-modal { width: 100%; max-width: 440px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.br-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--br-navy); color: #fff; }
+.br-modal-header h2 { margin: 0; font-size: 1.1rem; }
+.br-modal-close { border: 0; background: transparent; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.br-modal-body { padding: 18px 20px 6px; color: var(--br-ink); }
+.br-modal-body p { margin: 0 0 14px; }
+.br-modal-details { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; padding: 12px; background: #f7f9fc; border-radius: 8px; font-size: .92rem; }
+.br-modal-details dt { color: var(--br-muted); }
+.br-modal-details dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.br-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 18px; }

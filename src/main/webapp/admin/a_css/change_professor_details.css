@@ -1,0 +1,115 @@
+/* Change Professor Details (ID lookup) page: dark navy theme from base.css */
+
+.page-content {
+    --idf-card:   #0E2260;
+    --idf-border: rgba(255, 255, 255, .14);
+    --idf-muted:  #B4C2EE;
+    --idf-accent: #3B82F6;
+    --idf-accent-d: #2563EB;
+    --idf-danger: #E5484D;
+}
+
+.page-content .idf-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Lookup card ---------- */
+.page-content .idf-card {
+    max-width: 480px;
+    margin: 10px auto 0;
+    padding: 40px 32px;
+    background: var(--idf-card);
+    border: 1px solid var(--idf-border);
+    border-top: 5px solid var(--idf-accent);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .32);
+    text-align: center;
+}
+
+.page-content .idf-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, .16);
+    color: var(--idf-accent);
+    font-size: 1.6rem;
+}
+
+.page-content .idf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.page-content .idf-form label {
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--idf-muted);
+}
+
+.page-content .idf-form input[type="text"] {
+    height: 52px;
+    padding: 0 16px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    color: #0B1B4A;
+    font-family: inherit;
+    font-size: 1.05rem;
+}
+.page-content .idf-form input[type="text"]::placeholder { color: #6B7BA8; }
+.page-content .idf-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--idf-accent);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .35);
+}
+
+.page-content .idf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--idf-accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .15s, transform .15s;
+}
+.page-content .idf-btn:hover { background: var(--idf-accent-d); transform: translateY(-1px); }
+.page-content .idf-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.page-content .idf-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(229, 72, 77, .14);
+    border: 1px solid rgba(229, 72, 77, .4);
+    color: #FFC9CA;
+    font-size: .95rem;
+    text-align: left;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    .page-content .idf-card { padding: 30px 20px; }
+}
