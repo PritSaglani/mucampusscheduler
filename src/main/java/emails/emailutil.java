@@ -1,23 +1,12 @@
 package emails;
-
-import java.util.Properties;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
-import javax.mail.Authenticator;
-import javax.mail.Message;
-import javax.mail.PasswordAuthentication;
-import javax.mail.Session;
-import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
 
 public class emailutil {
 
     private static final String SENDER_EMAIL = "mucampusscheduler@gmail.com";
-
-    private static final String APP_PASSWORD = "vzeh vtsd laed nbgp";
 
     private static final String LOGO_URL = "https://gradehistory.marwadiuniversity.ac.in:553/images/mu-logo.png";
    
@@ -66,47 +55,40 @@ public class emailutil {
             + "</tr>";
     }
     public static void sendEmail(
-            String recipient,
-            String subject,
-            String body) throws Exception {
+        String recipient,
+        String subject,
+        String body) throws Exception {
 
-        Properties properties = new Properties();
+    String json = "{"
+        + "\"sender\":{\"name\":\"MU Campus Scheduler\",\"email\":\"" + SENDER_EMAIL + "\"},"
+        + "\"to\":[{\"email\":\"" + jsonSafe(recipient) + "\"}],"
+        + "\"subject\":\"" + jsonSafe(subject) + "\","
+        + "\"htmlContent\":\"" + jsonSafe(body) + "\""
+        + "}";
 
-        properties.put("mail.smtp.host", "smtp.gmail.com");
-        properties.put("mail.smtp.port", "587");
-        properties.put("mail.smtp.auth", "true");
-        properties.put("mail.smtp.starttls.enable", "true");
-        properties.put("mail.smtp.ssl.protocols", "TLSv1.2");
-        properties.put("mail.smtp.ssl.trust", "smtp.gmail.com");
-        properties.put("mail.smtp.connectiontimeout", "10000");
-        properties.put("mail.smtp.timeout", "10000");
-        properties.put("mail.smtp.writetimeout", "10000");
+    java.net.http.HttpRequest request = java.net.http.HttpRequest.newBuilder()
+        .uri(java.net.URI.create("https://api.brevo.com/v3/smtp/email"))
+        .header("api-key", System.getenv("BREVO_API_KEY"))
+        .header("Content-Type", "application/json")
+        .POST(java.net.http.HttpRequest.BodyPublishers.ofString(json))
+        .build();
 
-        Session session = Session.getInstance(
-                properties,
-                new Authenticator() {
-                    @Override
-                    protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(
-                                SENDER_EMAIL,
-                                APP_PASSWORD);
-                    }
-                });
+    java.net.http.HttpResponse<String> response = java.net.http.HttpClient.newHttpClient()
+        .send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
 
-        MimeMessage message = new MimeMessage(session);
-
-        message.setFrom(new InternetAddress(SENDER_EMAIL));
-
-        message.setRecipients(
-                Message.RecipientType.TO,
-                InternetAddress.parse(recipient));
-
-        message.setSubject(subject, "UTF-8");
-
-        message.setContent(body, "text/html; charset=UTF-8");
-
-        Transport.send(message);
+    if (response.statusCode() >= 300) {
+        throw new Exception("Email failed: " + response.body());
     }
+}
+
+// makes text safe to put inside JSON
+private static String jsonSafe(String s) {
+    return s.replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+            .replace("\n", "\\n")
+            .replace("\r", "")
+            .replace("\t", " ");
+}
 
    public static String createCancellationEmail(
             String name,
