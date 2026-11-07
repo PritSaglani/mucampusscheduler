@@ -28,9 +28,9 @@ public class admin_profile_servlet extends HttpServlet {
             response.sendRedirect(request.getContextPath()+"/login_servlet");
             return;
         }
-        try{
+        try(Connection con = login_database.dbconnection.getConnection()){
             
-            Connection con = login_database.dbconnection.getConnection();
+            
 
             // je admin nu session existing hse ani bdhi details database ma thi backend ma lai lesu
             String sql = "select * from admin where id = ?";

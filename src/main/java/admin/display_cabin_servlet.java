@@ -32,13 +32,13 @@ public class display_cabin_servlet extends HttpServlet {
         //jo search variable ma kaay hse means user ae kaay search kayru hse toh searching true thase netar false
         boolean searching = search != null && !search.trim().isEmpty();
 
-        Connection con = null;
+        
         PreparedStatement ps = null;
         ResultSet rs = null;
 
-        try {
+        try(Connection con = login_database.dbconnection.getConnection()) {
 
-            con = login_database.dbconnection.getConnection();
+            
 
             //jyare searching false hse tyare atle user ae kaay search nay kayru hoy tyare aa if run thase
             if (!searching) {
@@ -93,7 +93,6 @@ public class display_cabin_servlet extends HttpServlet {
             try {
                 if (rs != null) rs.close();
                 if (ps != null) ps.close();
-                if (con != null) con.close();
             } 
             catch (Exception e) {
                 e.printStackTrace();

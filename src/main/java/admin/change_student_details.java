@@ -16,9 +16,9 @@ import javax.servlet.http.HttpServletResponse;
 public class change_student_details extends HttpServlet {
     public void doPost(HttpServletRequest request,HttpServletResponse response) throws ServletException,IOException{
         String enroll = request.getParameter("enrollNo");
-        try{
+        try(Connection con = login_database.dbconnection.getConnection()){
 
-            Connection con = login_database.dbconnection.getConnection();
+        
             String sql = "Select * from student where Enroll_no=?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, enroll);
@@ -57,7 +57,7 @@ public class change_student_details extends HttpServlet {
                 RequestDispatcher rd = request.getRequestDispatcher("admin/a_pages/change_student_details.jsp");
                 rd.forward(request, response);
             }
-            con.close();
+            
         }
         catch(Exception e){
              e.printStackTrace();

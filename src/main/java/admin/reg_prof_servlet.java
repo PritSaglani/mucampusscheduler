@@ -19,8 +19,8 @@ public class reg_prof_servlet extends HttpServlet {
         //admin ae register_professor na form ma je new faculty nu id insert kayru hse ee ama get krsu 
         String facultyid = request.getParameter("facultyId");
 
-        try{
-            Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()){
+            
 
             //hve db ma check krsu k ee same id upar thi koy bijo user registered nathi ne
             String dup_check = "Select login_id from login where login_id = ?";
@@ -105,7 +105,7 @@ public class reg_prof_servlet extends HttpServlet {
                 rd_success.forward(request, response);
             }
             
-            con.close();
+            
         }
         catch(Exception e){
             e.printStackTrace();

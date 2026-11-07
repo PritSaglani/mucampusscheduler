@@ -31,8 +31,8 @@ public class view_class extends HttpServlet {
         // First time the page opens there is no date or slot yet.
         // The JSP works them out and sends the browser back here with them.
         if (dayOrDate != null && slot != null) {
-            try {
-                Connection con = dbconnection.getConnection();
+            try(Connection con = login_database.dbconnection.getConnection()) {
+                
 
                 // part 1: permanent bookings on that date's weekday
                 String sql1 = "SELECT room_id, bookedby FROM per_booked WHERE floor=? AND day=DAYNAME(?) AND slot=?";
@@ -58,7 +58,7 @@ public class view_class extends HttpServlet {
                     bookedRooms.put(rs2.getString("room_id"), rs2.getString("bookedby"));
                 }
 
-                con.close();
+                
             } catch (Exception e) {
                 e.printStackTrace();
             }

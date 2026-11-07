@@ -36,8 +36,8 @@ public class admin_booking_requests extends HttpServlet {
         // }
         List<String[]> requests = new ArrayList<>();
 
-        try {
-            Connection con = dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()) {
+            
             PreparedStatement pst = con.prepareStatement("DELETE FROM audi_booking WHERE date < CURDATE()");
                 pst.executeUpdate();
 
@@ -59,7 +59,7 @@ public class admin_booking_requests extends HttpServlet {
                 });
             }
 
-            con.close();
+            
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("error", "Could not load the requests. Please try again.");
@@ -91,8 +91,8 @@ public class admin_booking_requests extends HttpServlet {
 
         String result = "";
 
-        try {
-            Connection con = dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()) {
+
             String profName = "", profEmail = "", reason = "";
             PreparedStatement info = con.prepareStatement(
                     "SELECT f.f_name, f.u_mail AS email, a.reason FROM audi_booking a LEFT JOIN faculty f ON f.fac_id = a.per_id WHERE a.per_id=? AND a.aud_id=? AND a.date=? AND a.slot=? AND a.status='pending'");
@@ -151,7 +151,7 @@ public class admin_booking_requests extends HttpServlet {
                     mailEx.printStackTrace(); // booking change is already saved; only the email failed
                 }
             }
-            con.close();
+            
         } catch (Exception e) {
             e.printStackTrace();
         }

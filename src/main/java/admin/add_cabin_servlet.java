@@ -19,8 +19,7 @@ public class add_cabin_servlet extends HttpServlet {
         String name = request.getParameter("facultyName");
         String location = request.getParameter("cabinLocation");
 
-        try {
-            Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()) {
             String sql = "insert into cabin values(?,?)";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1,name);
@@ -35,7 +34,7 @@ public class add_cabin_servlet extends HttpServlet {
             else
                 response.sendRedirect(request.getContextPath() + "/faculty");
             // jo add no thyu hoy toh direct /faculty ae redirect thay jaay
-            con.close();
+            
         }
         catch(Exception e){
             e.printStackTrace();

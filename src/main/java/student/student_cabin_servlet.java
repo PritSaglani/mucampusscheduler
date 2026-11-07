@@ -28,13 +28,13 @@ public class student_cabin_servlet extends HttpServlet {
         String search = request.getParameter("facultyName");
         boolean searching = search != null && !search.trim().isEmpty();
 
-        Connection con = null;
+        
         PreparedStatement ps = null;
         ResultSet rs = null;
 
-        try {
+        try(Connection con = login_database.dbconnection.getConnection()) {
 
-            con = login_database.dbconnection.getConnection();
+            
 
             if (!searching) {
                 // Page opened normally: show all faculty
@@ -82,7 +82,7 @@ public class student_cabin_servlet extends HttpServlet {
             try {
                 if (rs != null) rs.close();
                 if (ps != null) ps.close();
-                if (con != null) con.close();
+                
             } 
             catch (Exception e) {
                 e.printStackTrace();

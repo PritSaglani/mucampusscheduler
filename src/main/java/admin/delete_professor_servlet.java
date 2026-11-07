@@ -15,8 +15,8 @@ import javax.servlet.http.HttpServletResponse;
 public class delete_professor_servlet extends HttpServlet {
     public void doPost(HttpServletRequest request,HttpServletResponse response) throws ServletException, IOException{
         String facultyId = request.getParameter("facultyId");
-        try{
-            Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()){
+
             String sql1 = "Delete from faculty where fac_id=?";
             String sql2 = "Delete from login where login_id=?";
             PreparedStatement ps1 = con.prepareStatement(sql1);

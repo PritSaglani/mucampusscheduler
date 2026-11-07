@@ -16,9 +16,9 @@ import javax.servlet.http.HttpServletResponse;
 public class change_professor_details extends HttpServlet {
     public void doPost(HttpServletRequest request,HttpServletResponse response) throws ServletException, IOException{
         String fid = request.getParameter("facultyId");
-        try{
+        try(Connection con = login_database.dbconnection.getConnection()){
 
-            Connection con = login_database.dbconnection.getConnection();
+            
             String sql = "Select * from faculty where Fac_id=?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, fid);
@@ -53,7 +53,7 @@ public class change_professor_details extends HttpServlet {
                 RequestDispatcher rd = request.getRequestDispatcher("admin/a_pages/change_professor_details.jsp");
                 rd.forward(request, response);
             }
-            con.close();
+            
         }
         catch(Exception e){
              e.printStackTrace();

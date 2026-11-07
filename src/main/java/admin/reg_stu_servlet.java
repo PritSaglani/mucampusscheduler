@@ -18,8 +18,8 @@ public class reg_stu_servlet extends HttpServlet{
          //admin ae register_student na form ma je new student nu enroll insert kayru hse ee ama get krsu  
         String enroll = request.getParameter("enrollmentNo");
          
-        try {
-           Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()) {
+           
            //hve db ma check krsu k ee same enroll upar thi koy bijo user registered nathi ne 
            String dup_check = "select login_id from login where login_id = ?";
            PreparedStatement ps_check = con.prepareStatement(dup_check);
@@ -100,7 +100,7 @@ public class reg_stu_servlet extends HttpServlet{
                 
 
            }
-           con.close();
+           
         } catch (Exception e) {
             // TODO: handle exception
             e.printStackTrace();

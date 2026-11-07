@@ -25,9 +25,9 @@ public class p_profile_servlet extends HttpServlet {
             response.sendRedirect(request.getContextPath()+"/login_servlet");
             return;
         }
-        try{
+        try(Connection con = login_database.dbconnection.getConnection()){
            
-            Connection con = login_database.dbconnection.getConnection();
+            
             String sql = "select * from faculty where Fac_id = ?";
             PreparedStatement ps =con.prepareStatement(sql);
             ps.setString(1, p_id);

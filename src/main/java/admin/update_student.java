@@ -15,8 +15,8 @@ import javax.servlet.http.HttpServletResponse;
 public class update_student extends HttpServlet{
     public void doPost(HttpServletRequest request,HttpServletResponse response) throws ServletException, IOException{
         String enroll = request.getParameter("enrollmentNo");
-        try{
-            Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()){
+            
             String Firstname = request.getParameter("firstName");
             String Middlename = request.getParameter("middleName");
             String Lastname = request.getParameter("lastName");
@@ -78,7 +78,7 @@ public class update_student extends HttpServlet{
                 request.setAttribute("update", "true");
                 RequestDispatcher rd = request.getRequestDispatcher("admin/a_pages/change_student_details.jsp");
                 rd.forward(request, response);
-                con.close();
+                
         }
         catch(Exception e){
              e.printStackTrace();

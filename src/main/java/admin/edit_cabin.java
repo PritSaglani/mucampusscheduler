@@ -18,8 +18,8 @@ public class edit_cabin extends HttpServlet {
         String f_name = request.getParameter("facultyName");
         String f_location = request.getParameter("cabinLocation");
 
-        try{
-            Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()){
+            
 
             //user ae je faculty select kri hse ana name thi new location apde db ma update kri desu
             String sql = "update cabin set location = ? where faculty_name = ?";

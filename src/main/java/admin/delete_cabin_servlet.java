@@ -17,9 +17,9 @@ public class delete_cabin_servlet extends HttpServlet {
         //display_cabin.jsp mathi delete vada form ma thi facultyName(je faculty delete krvani hoy ae) vadu parameter get thay che
         String f_name = request.getParameter("facultyName");
         
-        try{
+        try(Connection con = login_database.dbconnection.getConnection()){
             
-            Connection con = login_database.dbconnection.getConnection();
+            
 
             // db ma thi user ae je facultyname kidhi hoy ae  cabin delete krva mate
             String sql = "Delete from cabin where faculty_name = ?";
@@ -35,7 +35,7 @@ public class delete_cabin_servlet extends HttpServlet {
                 //jo delete nay thay toh user directly /faculty upar redirect thay jase 
                 response.sendRedirect(request.getContextPath() + "/faculty");
             
-            con.close();
+            
         }
         catch(Exception e){
             e.printStackTrace();

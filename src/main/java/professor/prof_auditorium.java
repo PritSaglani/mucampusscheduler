@@ -75,8 +75,8 @@ public class prof_auditorium extends HttpServlet {
             reason = reason.trim();
             if (reason.length() > 300) reason = reason.substring(0, 300);
 
-            try {
-                Connection con = dbconnection.getConnection();
+            try(Connection con = login_database.dbconnection.getConnection()) {
+                
 
                 PreparedStatement ps = con.prepareStatement(
                         "INSERT INTO audi_booking VALUES (?,?,?,?,?,?,CURDATE(),?)");
@@ -90,7 +90,7 @@ public class prof_auditorium extends HttpServlet {
                 ps.executeUpdate();
                 sent = true;
 
-                con.close();
+                
             } catch (Exception e) {
                 e.printStackTrace();
             }

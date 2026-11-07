@@ -23,8 +23,8 @@ public class s_profile_servlet extends HttpServlet{
             response.sendRedirect(request.getContextPath()+"/login_servlet");
             return;
         }
-        try{
-            Connection con = login_database.dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()){
+            
             String sql = "select * from student where Enroll_no = ?";
             PreparedStatement ps =con.prepareStatement(sql);
             ps.setString(1, s_id);

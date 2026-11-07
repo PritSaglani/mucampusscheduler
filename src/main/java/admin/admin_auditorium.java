@@ -30,8 +30,8 @@ public class admin_auditorium extends HttpServlet {
         Map<String, String> bookedAuds = new HashMap<>();
 
         if (dayOrDate != null && slot != null) {
-            try {
-                Connection con = dbconnection.getConnection();
+            try(Connection con = login_database.dbconnection.getConnection()) {
+                
 
                 String sql = "SELECT aud_id, bookedby FROM audi_booking WHERE date=? AND slot=? AND status='approved'";
                 PreparedStatement ps = con.prepareStatement(sql);
@@ -43,7 +43,7 @@ public class admin_auditorium extends HttpServlet {
                     bookedAuds.put(rs.getString("aud_id"), rs.getString("bookedby"));
                 }
 
-                con.close();
+                
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -68,8 +68,8 @@ public class admin_auditorium extends HttpServlet {
         String slot      = request.getParameter("slot");
         String reason    = request.getParameter("reason");
 
-        try {
-            Connection con = dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()) {
+            
 
             if (action.equals("book")) {
                 // booking needs a reason
@@ -129,7 +129,7 @@ public class admin_auditorium extends HttpServlet {
                 ps.executeUpdate();
             }
 
-            con.close();
+    
         } catch (Exception e) {
             e.printStackTrace();
         }

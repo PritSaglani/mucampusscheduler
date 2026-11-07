@@ -101,8 +101,8 @@ public class reserve_class extends HttpServlet {
         String dayOrDate   = request.getParameter("dayOrDate");
         String slot        = request.getParameter("slot");
 
-        try {
-            Connection con = dbconnection.getConnection();
+        try(Connection con = login_database.dbconnection.getConnection()) {
+            
 
             PreparedStatement ps;
 
@@ -145,7 +145,7 @@ public class reserve_class extends HttpServlet {
             }
 
             ps.executeUpdate();
-            con.close();
+            
         } catch (Exception e) {
             e.printStackTrace();
         }

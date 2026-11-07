@@ -16,9 +16,9 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet("/users")
 public class users_servlet extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
-        try
+        try(Connection con = login_database.dbconnection.getConnection())
         {
-            Connection con = login_database.dbconnection.getConnection();
+            
             // sql query for counting total number of rows or total admin from admin table
             String asql = "select count(*) as total_admin from admin";
             // sql query for counting total number of rows or total student from student table
@@ -51,7 +51,7 @@ public class users_servlet extends HttpServlet {
             ars.close();
             srs.close();
             prs.close();
-            con.close();
+            
 
         }
         catch(Exception e){

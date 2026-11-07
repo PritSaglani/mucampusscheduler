@@ -18,9 +18,9 @@ public class login_servlet extends HttpServlet {
         // storing the value of username and password in local variable (id , password) fetched from the form
         String id = request.getParameter("username");
         String password = request.getParameter("password");
-        try{
+        try(Connection con = dbconnection.getConnection()){
              // Connect to database
-            Connection con = dbconnection.getConnection();
+            
 
             // SQL query to fetch role and name from the database as we have to redirect that user according to his/her respective role
             String sql = "SELECT role,name FROM login WHERE login_id = ? AND password = ?";
@@ -75,7 +75,7 @@ public class login_servlet extends HttpServlet {
                 rd.forward(request, response);
             }
 
-        con.close(); 
+        
         } catch (Exception e) {
 
             e.printStackTrace();
