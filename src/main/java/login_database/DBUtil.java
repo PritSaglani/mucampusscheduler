@@ -9,6 +9,7 @@ public class DBUtil {
 
     static {
         HikariConfig c = new HikariConfig();
+        c.setDriverClassName("com.mysql.cj.jdbc.Driver");
         c.setJdbcUrl(System.getenv("DB_URL"));
         c.setUsername(System.getenv("DB_USERNAME"));
         c.setPassword(System.getenv("DB_PASSWORD"));
