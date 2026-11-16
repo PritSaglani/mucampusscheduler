@@ -137,8 +137,8 @@
                         <div class="field-grid">
                             <div class="field">
                                 <label for="facultyId">Faculty ID</label>
-                                <input type="text" id="facultyId" name="facultyId" placeholder="11 digit number" inputmode="numeric" maxlength="11" required>
-                                <span class="hint">Must be exactly 11 digits</span>
+                                <input type="text" id="facultyId" name="facultyId" placeholder="Faculty Id" inputmode="numeric" maxlength="11" required>
+                                <span class="hint">Must be filled</span>
                                 <span class="error" id="err-facultyId"></span>
                             </div>
 

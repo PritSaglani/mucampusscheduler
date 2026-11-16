@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
     facultyId: function (v) {
       if (v.trim().length === 0) return "Faculty ID is required.";
       if (!/^\d+$/.test(v)) return "Faculty ID must contain digits only.";
-      if (v.length !== 11) return "Faculty ID must be exactly 11 digits.";
+      
       return "";
     },
 

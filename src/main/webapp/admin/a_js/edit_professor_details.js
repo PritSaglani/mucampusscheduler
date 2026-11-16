@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Optional here: the admin can leave this blank to keep the
             // professor's existing password, so an empty value is valid.
             facultyPassword: function (v) {
-                if (v.trim().length === 0) return "";
+                
                 if (v.trim().length < 6) return "Password must be at least 6 characters.";
                 return "";
             }
