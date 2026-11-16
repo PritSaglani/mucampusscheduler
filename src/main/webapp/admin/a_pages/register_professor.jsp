@@ -227,8 +227,8 @@
 
                             <div class="field">
                                 <label for="professionalMail">Professional Email</label>
-                                <input type="email" id="professionalMail" name="professionalMail" placeholder="name@marwadiuniversity.ac.in" required>
-                                <span class="hint">Must be a @marwadiuniversity.ac.in address</span>
+                                <input type="email" id="professionalMail" name="professionalMail" placeholder="name@marwadieducation.edu.in" required>
+                                <span class="hint">Must be a @marwadieducation.edu.in address</span>
                                 <span class="error" id="err-professionalMail"></span>
                             </div>
                         </div>

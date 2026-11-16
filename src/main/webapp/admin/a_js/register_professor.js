@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     professionalMail: function (v) {
       if (v.trim().length === 0) return "Professional email is required.";
-      if (!/^[a-zA-Z0-9._%+-]+@marwadiuniversity\.ac\.in$/.test(v)) return "Professional email must be a valid @marwadiuniversity.ac.in address.";
+      if (!/^[a-zA-Z0-9._%+-]+@marwadieducation\.edu\.in$/.test(v)) return "Professional email must be a valid @marwadiuniversity.ac.in address.";
       return "";
     },
 
